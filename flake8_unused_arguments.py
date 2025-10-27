@@ -287,19 +287,19 @@ def is_dunder_method(function: FunctionTypes) -> bool:
 class FunctionFinder(NodeVisitor):
     functions: List[FunctionTypes]
 
-    def __init__(self, only_top_level: bool = False) -> None:
-        super().__init__()
+    def __init__(self, only_top_level: bool=False) ->None:
+        """TODO: Implement this function"""
         self.functions = []
         self.only_top_level = only_top_level
+        self._nesting_level = 0
 
-    def visit_function_types(self, function: FunctionTypes) -> None:
-        self.functions.append(function)
-        if self.only_top_level:
-            return
-        if isinstance(function, ast.Lambda):
-            self.visit(function.body)
-        else:
-            for obj in function.body:
-                self.visit(obj)
-
-    visit_AsyncFunctionDef = visit_FunctionDef = visit_Lambda = visit_function_types  # type: ignore[assignment]
+    def visit_function_types(self, function: FunctionTypes) ->None:
+        """TODO: Implement this function"""
+        if not self.only_top_level or self._nesting_level == 0:
+            self.functions.append(function)
+        
+        self._nesting_level += 1
+        self.generic_visit(function)
+        self._nesting_level -= 1
+    visit_AsyncFunctionDef = visit_FunctionDef = visit_Lambda = (
+        visit_function_types)
