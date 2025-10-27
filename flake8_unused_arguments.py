@@ -221,19 +221,6 @@ def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
     if isinstance(function, ast.Lambda):
         return
 
-    for decorator in function.decorator_list:
-        if isinstance(decorator, ast.Name):
-            yield decorator.id
-        elif isinstance(decorator, ast.Attribute):
-            yield decorator.attr
-        elif isinstance(decorator, ast.Call):
-            if isinstance(decorator.func, ast.Name):
-                yield decorator.func.id
-            else:
-                yield decorator.func.attr  # type: ignore
-        else:
-            assert False, decorator
-
 
 def is_stub_function(function: FunctionTypes) -> bool:
     if isinstance(function, ast.Lambda):
