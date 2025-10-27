@@ -279,8 +279,6 @@ def is_dunder_method(function: FunctionTypes) -> bool:
 
     if not hasattr(function, "name"):
         return False
-
-    name = function.name
     return len(name) > 4 and name.startswith("__") and name.endswith("__")
 
 
