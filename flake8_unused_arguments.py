@@ -180,13 +180,20 @@ def get_unused_arguments(function: FunctionTypes) -> List[Tuple[int, ast.arg]]:
     arguments = list(enumerate(get_arguments(function)))
 
     class NameFinder(NodeVisitor):
-        def visit_Name(self, name: ast.Name) -> None:
-            nonlocal arguments
-            if isinstance(name.ctx, Store):
-                return
 
-            arguments = [
-                (arg_index, arg) for arg_index, arg in arguments if arg.arg != name.id
+        def __init__(self, arguments):
+            self.arguments = arguments
+
+        def visit_Name(self, name: ast.Name) -> None:
+            """Remove arguments from the list when they are found to be used."""
+            if isinstance(name.ctx, Store):
+                # Skip assignment contexts - we only care about when names are read/used
+                return
+            
+            # Remove any argument that matches this name from our list
+            self.arguments[:] = [
+                (i, arg) for i, arg in self.arguments 
+                if arg.arg != name.id
             ]
 
     NameFinder().visit(function)
