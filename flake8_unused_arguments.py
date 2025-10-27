@@ -164,9 +164,9 @@ class Plugin:
                 offset = argument.col_offset
 
                 if name.startswith("_"):
-                    error_code = "U101"
-                else:
                     error_code = "U100"
+                else:
+                    error_code = "U101"
 
                 text = "{error_code} Unused argument '{name}'".format(
                     error_code=error_code, name=name
