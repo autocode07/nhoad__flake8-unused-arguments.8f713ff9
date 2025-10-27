@@ -203,10 +203,6 @@ def get_arguments(function: FunctionTypes) -> List[ast.arg]:
     # plain old args
     ordered_arguments.extend(args.args)
 
-    # *arg name
-    if args.vararg is not None:
-        ordered_arguments.append(args.vararg)
-
     # *, key, word, only, args
     ordered_arguments.extend(args.kwonlyargs)
 
