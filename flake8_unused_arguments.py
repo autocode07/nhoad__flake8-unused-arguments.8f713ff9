@@ -296,10 +296,5 @@ class FunctionFinder(NodeVisitor):
         self.functions.append(function)
         if self.only_top_level:
             return
-        if isinstance(function, ast.Lambda):
-            self.visit(function.body)
-        else:
-            for obj in function.body:
-                self.visit(obj)
 
     visit_AsyncFunctionDef = visit_FunctionDef = visit_Lambda = visit_function_types  # type: ignore[assignment]
