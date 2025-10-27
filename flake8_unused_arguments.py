@@ -106,17 +106,6 @@ class Plugin:
             ),
         )
 
-    @classmethod
-    def parse_options(cls, options: optparse.Values) -> None:
-        cls.ignore_abstract = options.unused_arguments_ignore_abstract_functions
-        cls.ignore_overload = options.unused_arguments_ignore_overload_functions
-        cls.ignore_override = options.unused_arguments_ignore_override_functions
-        cls.ignore_stubs = options.unused_arguments_ignore_stub_functions
-        cls.ignore_variadic_names = options.unused_arguments_ignore_variadic_names
-        cls.ignore_lambdas = options.unused_arguments_ignore_lambdas
-        cls.ignore_nested_functions = options.unused_arguments_ignore_nested_functions
-        cls.ignore_dunder_methods = options.unused_arguments_ignore_dunder_methods
-
     def run(self) -> Iterable[LintResult]:
         finder = FunctionFinder(self.ignore_nested_functions)
         finder.visit(self.tree)
