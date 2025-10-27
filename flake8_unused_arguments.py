@@ -293,9 +293,9 @@ class FunctionFinder(NodeVisitor):
         self.only_top_level = only_top_level
 
     def visit_function_types(self, function: FunctionTypes) -> None:
-        self.functions.append(function)
         if self.only_top_level:
             return
+        self.functions.append(function)
         if isinstance(function, ast.Lambda):
             self.visit(function.body)
         else:
