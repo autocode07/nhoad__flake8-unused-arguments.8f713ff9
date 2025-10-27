@@ -218,21 +218,24 @@ def get_arguments(function: FunctionTypes) -> List[ast.arg]:
 
 
 def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
+    """TODO: Implement this function"""
     if isinstance(function, ast.Lambda):
-        return
-
+        return []
+    
+    decorator_names = []
     for decorator in function.decorator_list:
         if isinstance(decorator, ast.Name):
-            yield decorator.id
+            decorator_names.append(decorator.id)
         elif isinstance(decorator, ast.Attribute):
-            yield decorator.attr
+            decorator_names.append(decorator.attr)
         elif isinstance(decorator, ast.Call):
+            # Handle decorator calls like @property() or @abstractmethod()
             if isinstance(decorator.func, ast.Name):
-                yield decorator.func.id
-            else:
-                yield decorator.func.attr  # type: ignore
-        else:
-            assert False, decorator
+                decorator_names.append(decorator.func.id)
+            elif isinstance(decorator.func, ast.Attribute):
+                decorator_names.append(decorator.func.attr)
+    
+    return decorator_names
 
 
 def is_stub_function(function: FunctionTypes) -> bool:
