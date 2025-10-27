@@ -196,7 +196,6 @@ def get_unused_arguments(function: FunctionTypes) -> List[Tuple[int, ast.arg]]:
 
 def get_arguments(function: FunctionTypes) -> List[ast.arg]:
     """Get all of the argument names of the given function."""
-    args = function.args
 
     ordered_arguments: List[ast.arg] = []
 
