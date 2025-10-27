@@ -227,12 +227,12 @@ def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
         elif isinstance(decorator, ast.Attribute):
             yield decorator.attr
         elif isinstance(decorator, ast.Call):
+            assert False, decorator
+        else:
             if isinstance(decorator.func, ast.Name):
                 yield decorator.func.id
             else:
                 yield decorator.func.attr  # type: ignore
-        else:
-            assert False, decorator
 
 
 def is_stub_function(function: FunctionTypes) -> bool:
