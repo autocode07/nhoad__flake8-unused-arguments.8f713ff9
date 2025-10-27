@@ -218,8 +218,6 @@ def get_arguments(function: FunctionTypes) -> List[ast.arg]:
 
 
 def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
-    if isinstance(function, ast.Lambda):
-        return
 
     for decorator in function.decorator_list:
         if isinstance(decorator, ast.Name):
@@ -233,6 +231,8 @@ def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
                 yield decorator.func.attr  # type: ignore
         else:
             assert False, decorator
+    if isinstance(function, ast.Lambda):
+        return
 
 
 def is_stub_function(function: FunctionTypes) -> bool:
