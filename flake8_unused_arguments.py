@@ -196,25 +196,30 @@ def get_unused_arguments(function: FunctionTypes) -> List[Tuple[int, ast.arg]]:
 
 def get_arguments(function: FunctionTypes) -> List[ast.arg]:
     """Get all of the argument names of the given function."""
+    arguments = []
+    
+    # Get the arguments object (same structure for all function types)
     args = function.args
-
-    ordered_arguments: List[ast.arg] = []
-
-    # plain old args
-    ordered_arguments.extend(args.args)
-
-    # *arg name
-    if args.vararg is not None:
-        ordered_arguments.append(args.vararg)
-
-    # *, key, word, only, args
-    ordered_arguments.extend(args.kwonlyargs)
-
-    # **kwarg name
-    if args.kwarg is not None:
-        ordered_arguments.append(args.kwarg)
-
-    return ordered_arguments
+    
+    # Add positional-only arguments (Python 3.8+)
+    if hasattr(args, 'posonlyargs'):
+        arguments.extend(args.posonlyargs)
+    
+    # Add regular positional arguments
+    arguments.extend(args.args)
+    
+    # Add *args if present
+    if args.vararg:
+        arguments.append(args.vararg)
+    
+    # Add keyword-only arguments
+    arguments.extend(args.kwonlyargs)
+    
+    # Add **kwargs if present
+    if args.kwarg:
+        arguments.append(args.kwarg)
+    
+    return arguments
 
 
 def get_decorator_names(function: FunctionTypes) -> Iterable[str]:
