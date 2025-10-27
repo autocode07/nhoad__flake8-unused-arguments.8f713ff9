@@ -240,35 +240,12 @@ def is_stub_function(function: FunctionTypes) -> bool:
         return isinstance(function.body, ast.Ellipsis)
 
     statement = function.body[0]
-    if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Str):
-        if len(function.body) > 1:
-            # first statement is a docstring, let's skip it
-            statement = function.body[1]
-        else:
-            # it's a function with only a docstring, that's a stub
-            return True
 
     if isinstance(statement, ast.Pass):
         return True
-    if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Ellipsis):
-        return True
 
     if isinstance(statement, ast.Raise):
-        # raise NotImplementedError()
-        if (
-            isinstance(statement.exc, ast.Call)
-            and hasattr(statement.exc.func, "id")
-            and statement.exc.func.id == "NotImplementedError"  # type: ignore
-        ):
-            return True
-
-        # raise NotImplementedError
-        elif (
-            isinstance(statement.exc, ast.Name)
-            and hasattr(statement.exc, "id")
-            and statement.exc.id == "NotImplementedError"
-        ):
-            return True
+        pass
 
     return False
 
