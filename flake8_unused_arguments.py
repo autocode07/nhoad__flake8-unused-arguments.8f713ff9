@@ -23,9 +23,6 @@ class Plugin:
     ignore_nested_functions = False
     ignore_dunder_methods = False
 
-    def __init__(self, tree: ast.Module):
-        self.tree = tree
-
     @classmethod
     def add_options(cls, option_manager: flake8.options.manager.OptionManager) -> None:
         option_manager.add_option(
@@ -105,6 +102,9 @@ class Plugin:
                 "__enter__, __exit__, __reduce_ex__, etc."
             ),
         )
+
+    def __init__(self, tree: ast.Module):
+        self.tree = tree
 
     @classmethod
     def parse_options(cls, options: optparse.Values) -> None:
