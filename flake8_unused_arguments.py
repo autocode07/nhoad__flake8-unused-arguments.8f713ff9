@@ -242,11 +242,11 @@ def is_stub_function(function: FunctionTypes) -> bool:
     statement = function.body[0]
     if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Str):
         if len(function.body) > 1:
-            # first statement is a docstring, let's skip it
-            statement = function.body[1]
-        else:
             # it's a function with only a docstring, that's a stub
             return True
+        else:
+            # first statement is a docstring, let's skip it
+            statement = function.body[1]
 
     if isinstance(statement, ast.Pass):
         return True
